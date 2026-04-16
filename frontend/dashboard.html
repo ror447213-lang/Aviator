@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Aviator Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body onload="initDashboard().catch(e=>showToast(e.message))">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>Aviator Pro</h2>
+      <p>User: <b id="usernameLabel">-</b></p>
+      <button class="nav-btn" onclick="document.getElementById('gameCard').scrollIntoView({behavior:'smooth'})">Game</button>
+      <button class="nav-btn" onclick="document.getElementById('walletCard').scrollIntoView({behavior:'smooth'})">Wallet</button>
+      <button class="nav-btn" onclick="document.getElementById('depositCard').scrollIntoView({behavior:'smooth'})">Add Money</button>
+      <button class="danger" onclick="logout()">Logout</button>
+    </aside>
+    <main class="content">
+      <section class="card" id="gameCard">
+        <h3>Crash Game</h3>
+        <div class="metric" id="multiplier">1.00x</div>
+        <p id="roundState">Connecting...</p>
+        <input id="betAmount" type="number" min="1" placeholder="Bet amount" />
+        <button class="primary" onclick="placeBet()">Place Bet</button>
+        <button class="accent" onclick="cashout()">Cash Out</button>
+      </section>
+
+      <section class="card" id="walletCard">
+        <h3>Wallet</h3>
+        <div class="metric" id="balance">₹0.00</div>
+        <p>Balance updates on approved deposits, bets, and wins.</p>
+      </section>
+
+      <section class="card" id="depositCard">
+        <h3>Add Money (Manual UPI)</h3>
+        <p>Pay to UPI ID: <b>rohit.hacrr@fam</b></p>
+        <div class="preset">
+          <button onclick="setAmount(100)">₹100</button><button onclick="setAmount(200)">₹200</button><button onclick="setAmount(300)">₹300</button>
+          <button onclick="setAmount(500)">₹500</button><button onclick="setAmount(1000)">₹1000</button>
+        </div>
+        <input id="depositAmount" type="number" min="50" placeholder="Amount (min ₹50)" />
+        <input id="utr" placeholder="Enter UTR number" />
+        <button class="primary" onclick="submitDeposit()">Submit Payment</button>
+      </section>
+
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3>Recent History</h3>
+        <table class="table">
+          <thead><tr><th>Type</th><th>Details</th><th>Time</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

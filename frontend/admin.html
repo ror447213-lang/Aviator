@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body onload="adminLoad()">
+  <div class="container" style="max-width:1000px">
+    <div class="card">
+      <h2>Admin Deposit Verification</h2>
+      <input id="adminKey" placeholder="Admin key" />
+      <button class="primary" onclick="adminLoad()">Load Deposits</button>
+      <table class="table">
+        <thead><tr><th>Username</th><th>Amount</th><th>UTR</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="adminBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
